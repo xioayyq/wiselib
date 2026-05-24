@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: WiseLib
+#  配置mysql数据库
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/WiseLib
+    username: root
+    password: 123321
+#  配置redis数据库
+  data:
+    redis:
+      url: redis://localhost:6379
+      password: 123321
+      lettuce:
+        pool:
+          max-wait: 100
+#  配置邮件发送
+  mail:
+    host: smtp.163.com
+    username: m19846461090@163.com
+    password: HPmxu33nejjhsgsg
+# 控制台输出sql语句,驼峰命名匹配下划线命名
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+
+server:
+  port: 8080
