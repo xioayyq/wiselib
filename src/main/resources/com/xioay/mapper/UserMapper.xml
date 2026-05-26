@@ -4,10 +4,34 @@
 
 <!-- namespace 必须对应你的 Mapper 接口全路径 -->
 <mapper namespace="com.xioay.mapper.UserMapper">
+    <insert id="createUser">
+        INSERT INTO user (name, email, password,role) VALUES (#{name},#{email},#{password},#{role} )
+    </insert>
 
-    <!-- 根据ID查询用户 -->
+    <update id="editUserById">
+        UPDATE user
+            <set>
+                <if test="name != null and name != '' ">
+                    name = #{name},
+                </if>
+                <if test="password != null and password != '' ">
+                    password = #{password},
+                </if>
+                update_time = #{updateTime}
+            </set>
+             WHERE id = #{id}
+    </update>
+
     <select id="getUserByEmailAndId" resultType="com.xioay.pojo.User">
-        select id, name, email, role from user where email = #{email} AND password = #{password}
+        SELECT id, name, email, role FROM user WHERE email = #{email} AND password = #{password}
+    </select>
+
+    <select id="getUserByEmail" resultType="com.xioay.pojo.User">
+        SELECT * FROM user WHERE email = #{email}
+    </select>
+
+    <select id="profile" resultType="com.xioay.pojo.User">
+        SELECT id,name,avatar,email FROM user WHERE id = #{id}
     </select>
 
 </mapper>
