@@ -9,11 +9,11 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class Result {
 
-    private int code;
+    private int code; //状态码
 
-    private String msg;
+    private String msg; //消息
 
-    private Object data;
+    private Object data; //数据
 
     public static Result success() {
         Result result = new Result();
@@ -35,7 +35,7 @@ public class Result {
 
     public static Result error(String msg) {
         Result result = new Result();
-        result.setCode(500);
+        result.setCode(403);
         result.setMsg(msg);
         return result;
     }

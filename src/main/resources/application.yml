@@ -18,8 +18,8 @@ spring:
 #  配置邮件发送
   mail:
     host: smtp.163.com
-    username: m19846461090@163.com
-    password: HPmxu33nejjhsgsg
+    username: m18546376755@163.com
+    password: VAcprGesQ2NLFriL
 # 控制台输出sql语句,驼峰命名匹配下划线命名
 mybatis:
   configuration:
@@ -27,4 +27,4 @@ mybatis:
     map-underscore-to-camel-case: true
 
 server:
-  port: 8080
+  port: 8140

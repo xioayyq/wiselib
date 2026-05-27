@@ -75,7 +75,7 @@ public class UserServiceImpl implements UserService {
         String code = createCode();
         System.out.println(register.getEmail() + "验证码为" + code);
         String content = "[WiseLib]验证码:" + code + "用于创建或修改密码，5分钟内有效。验证码提供给他人可能导致账号被盗，请勿泄露，谨防被骗。";
-//        mailSendService.sendMail(register.getEmail(), "验证消息", content);//TODO关闭了发送验证码功能
+        mailSendService.sendMail(register.getEmail(), "验证消息", content);//TODO关闭了发送验证码功能
         //将验证码存储到redis中
         redisTemplate.opsForValue().set(key, code, 5, TimeUnit.MINUTES);
         return Result.success("发送成功,验证码5分钟之内有效");

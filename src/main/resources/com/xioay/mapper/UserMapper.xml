@@ -2,7 +2,6 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<!-- namespace 必须对应你的 Mapper 接口全路径 -->
 <mapper namespace="com.xioay.mapper.UserMapper">
     <insert id="createUser">
         INSERT INTO user (name, email, password,role) VALUES (#{name},#{email},#{password},#{role} )

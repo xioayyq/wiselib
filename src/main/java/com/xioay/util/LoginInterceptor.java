@@ -27,7 +27,6 @@ public class LoginInterceptor implements HandlerInterceptor {
         try {
             User user = JwtUtil.parseJWT(token);
             TLUtil.setId(user.getId());
-            System.out.println("当前登录用户ID:"+user.getId());
         } catch (Exception e) {
             response.setStatus(401);
             return false;

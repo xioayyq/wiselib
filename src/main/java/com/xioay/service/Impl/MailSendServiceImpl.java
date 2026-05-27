@@ -1,27 +1,25 @@
-package com.xioay.util;
+package com.xioay.service.Impl;
 
-import jakarta.annotation.Resource;
+import com.xioay.service.MailSendService;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.stereotype.Service;
 
 import java.io.UnsupportedEncodingException;
 
-public class MailSendUtil {
+@Service
+@RequiredArgsConstructor
+public class MailSendServiceImpl implements MailSendService {
     // 静态变量
-    private static JavaMailSender mailSender;
+    private final JavaMailSender mailSender;
 
-    // 关键：给静态变量赋值
-    @Resource
-    public void setMailSender(JavaMailSender mailSender) {
-        MailSendUtil.mailSender = mailSender;
-    }
-    @Value("${spring.mail.username}")
-    private static String from;
+    private static final String from = "m18546376755@163.com";
 
-    public static String sendMail(String to, String subject, String content) throws MessagingException, UnsupportedEncodingException {
+    public void sendMail(String to, String subject, String content) throws MessagingException, UnsupportedEncodingException {
         MimeMessage message = mailSender.createMimeMessage();
         MimeMessageHelper helper = new MimeMessageHelper(message);
 //        收件人
@@ -34,6 +32,5 @@ public class MailSendUtil {
         helper.setText(content);
 
         mailSender.send(message);
-        return "ok";
     }
 }

@@ -17,5 +17,5 @@ public class User {
     private String avatar; //头像地址
     private LocalDateTime createTime; //创建时间
     private LocalDateTime updateTime; //修改时间
-    private Integer role;//权限
+    private Integer role; //权限
 }

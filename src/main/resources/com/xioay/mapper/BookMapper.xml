@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.xioay.mapper.BookMapper">
+
+
+    <select id="query" resultType="com.xioay.pojo.Book">
+        SELECT *
+        FROM book
+        <where>
+            <if test="title != null and title != ''">
+                title LIKE CONCAT('%', #{title}, '%')
+            </if>
+            <if test="author != null and author!= ''">
+                author = #{author}
+            </if>
+            <if test="isbn != null and isbn != ''">
+                isbn = #{isbn}
+            </if>
+            <if test="categoryId != null">
+                category_id = #{categoryId}
+            </if>
+        </where>
+        <choose>
+            <when test="sort == 'rating'">
+                ORDER BY rating DESC
+            </when>
+            <when test="sort == 'price'">
+                ORDER BY price
+            </when>
+            <when test="sort == 'publish_year'">
+                ORDER BY publish_year
+            </when>
+            <otherwise>
+                ORDER BY id DESC
+            </otherwise>
+        </choose>
+        LIMIT #{offset}, #{pageSize};
+    </select>
+    <select id="categories" resultType="com.xioay.pojo.Category">
+        SELECT id,name
+        FROM category
+        ORDER BY sort
+    </select>
+    <select id="getISBNAndAuthor" resultType="com.xioay.pojo.Page">
+        SELECT isbn,author
+        FROM book
+    </select>
+</mapper>
