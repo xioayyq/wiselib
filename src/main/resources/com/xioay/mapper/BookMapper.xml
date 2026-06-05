@@ -39,7 +39,7 @@
         LIMIT #{offset}, #{pageSize};
     </select>
     <select id="categories" resultType="com.xioay.pojo.Category">
-        SELECT id,name
+        SELECT *
         FROM category
         ORDER BY sort
     </select>

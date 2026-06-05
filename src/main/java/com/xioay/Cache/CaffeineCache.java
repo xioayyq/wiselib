@@ -8,8 +8,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -18,6 +16,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class CaffeineCache {
     private final BookMapper bookMapper;
+
     @Bean
     public Cache<String, Set<String>> caffeineCacheManager() {
         Cache<String, Set<String>> cache = Caffeine.newBuilder().build();
@@ -28,8 +27,8 @@ public class CaffeineCache {
         Set<String> authorSet = ISBNAndAuthorList.stream()
                 .map(Page::getAuthor)  // 提取author
                 .collect(Collectors.toSet());
-        cache.put("ISBN",isbnSet);
-        cache.put("author",authorSet);
+        cache.put("ISBN", isbnSet);
+        cache.put("author", authorSet);
         return cache;
     }
 }

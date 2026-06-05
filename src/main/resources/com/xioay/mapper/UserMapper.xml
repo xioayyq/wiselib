@@ -21,7 +21,7 @@
              WHERE id = #{id}
     </update>
 
-    <select id="getUserByEmailAndId" resultType="com.xioay.pojo.User">
+    <select id="getUserByEmailAndPassword" resultType="com.xioay.pojo.User">
         SELECT id, name, email, role FROM user WHERE email = #{email} AND password = #{password}
     </select>
 

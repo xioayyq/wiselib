@@ -6,7 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
 public interface UserMapper {
-    User getUserByEmailAndId(User user);
+    User getUserByEmailAndPassword(User user);
 
     User getUserByEmail(String email);
 
