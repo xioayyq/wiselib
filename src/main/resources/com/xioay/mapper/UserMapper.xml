@@ -28,9 +28,4 @@
     <select id="getUserByEmail" resultType="com.xioay.pojo.User">
         SELECT * FROM user WHERE email = #{email}
     </select>
-
-    <select id="profile" resultType="com.xioay.pojo.User">
-        SELECT id,name,avatar,email FROM user WHERE id = #{id}
-    </select>
-
 </mapper>

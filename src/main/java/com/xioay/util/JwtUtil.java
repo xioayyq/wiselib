@@ -18,7 +18,7 @@ public class JwtUtil {
         usrMap.put("id", user.getId());
         usrMap.put("name", user.getName());
         usrMap.put("email", user.getEmail());
-        usrMap.put("role", user.getRole());
+        usrMap.put("avatar", user.getAvatar());
         return Jwts.builder()
                 .signWith(Keys.hmacShaKeyFor(key))
                 .addClaims(usrMap)
@@ -37,7 +37,7 @@ public class JwtUtil {
         user.setId(claims.get("id", Long.class));
         user.setName(claims.get("name", String.class));
         user.setEmail(claims.get("email", String.class));
-        user.setRole(claims.get("role", Integer.class));
+        user.setAvatar(claims.get("avatar", String.class));
         return user;
     }
 

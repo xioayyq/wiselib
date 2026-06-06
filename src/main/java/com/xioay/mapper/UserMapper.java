@@ -14,5 +14,4 @@ public interface UserMapper {
 
     void createUser(RegisterTable register);
 
-    User profile(Long id);
 }

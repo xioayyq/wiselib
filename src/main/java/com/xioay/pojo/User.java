@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class User {
-    private Long id; //ID,主键
+    private Long id; //主键
     private String name; //昵称
     private String email; //邮箱
     private String password; //密码

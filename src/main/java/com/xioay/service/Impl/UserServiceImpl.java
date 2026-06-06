@@ -78,7 +78,8 @@ public class UserServiceImpl implements UserService {
 //        mailSendService.sendMail(user.getEmail(), "邮箱登录通知", content);//TODO关闭了发送登录通知功能
         //校验成功,创建jwt令牌并保存到redis中
         String token = JwtUtil.createJWT(sqluser);
-        redisTemplate.opsForValue().set("auth:JWT:" + sqluser.getEmail(), token, 7, TimeUnit.HOURS);
+        String key = "auth:JWT:" + sqluser.getId();
+        redisTemplate.opsForValue().set(key, token, 7, TimeUnit.HOURS);
         return Result.success("登录成功", token);
     }
 
@@ -142,10 +143,9 @@ public class UserServiceImpl implements UserService {
     //回显个人信息
     @Override
     public Result profile() {
-        if (TLUtil.UserId.get() != null) {
-            User user = userMapper.profile(TLUtil.UserId.get());
+            String key = "auth:JWT:" + TLUtil.getId();
+            String JWT = redisTemplate.opsForValue().get(key);
+            User user = JwtUtil.parseJWT(JWT);
             return Result.success("加载个人信息", user);
-        }
-        return Result.error("获取个人信息失败");
     }
 }

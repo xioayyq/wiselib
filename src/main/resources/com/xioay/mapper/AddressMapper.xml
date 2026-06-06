@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.xioay.mapper.AddressMapper">
+    <insert id="create">
+        INSERT INTO address (user_id,
+                             consignee,
+                             phone,
+                             province,
+                             city,
+                             district,
+                             detail)
+        VALUES (#{userId},
+                #{consignee},
+                #{phone},
+                #{province},
+                #{city},
+                #{district},
+                #{detail})
+    </insert>
+    <update id="edit">
+        UPDATE address
+        <set>
+            <if test="consignee != null and consignee != ''">
+                consignee = #{consignee},
+            </if>
+            <if test="phone != null and phone != ''">
+                phone = #{phone},
+            </if>
+            <if test="province != null and province != ''">
+                province = #{province},
+            </if>
+            <if test="city != null and city != ''">
+                city = #{city},
+            </if>
+            <if test="district != null and district != ''">
+                district = #{district},
+            </if>
+            <if test="detail != null and detail != ''">
+                detail = #{detail},
+            </if>
+            <if test="isDefault != null">
+                is_default = #{isDefault},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    <delete id="del">
+        DELETE FROM address
+        WHERE id = #{id}
+    </delete>
+
+    <select id="list" resultType="com.xioay.pojo.Address">
+        SELECT * FROM address WHERE user_id = #{id}
+    </select>
+    <select id="def" resultType="com.xioay.pojo.Address">
+        SELECT * FROM address WHERE user_id = #{id} AND is_default = 1
+    </select>
+</mapper>
