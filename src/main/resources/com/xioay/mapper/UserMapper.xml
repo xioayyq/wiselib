@@ -4,28 +4,34 @@
 
 <mapper namespace="com.xioay.mapper.UserMapper">
     <insert id="createUser">
-        INSERT INTO user (name, email, password,role) VALUES (#{name},#{email},#{password},#{role} )
+        INSERT INTO user (name, email, password, role)
+        VALUES (#{name}, #{email}, #{password}, #{role})
     </insert>
 
     <update id="editUserById">
         UPDATE user
-            <set>
-                <if test="name != null and name != '' ">
-                    name = #{name},
-                </if>
-                <if test="password != null and password != '' ">
-                    password = #{password},
-                </if>
-                update_time = #{updateTime}
-            </set>
-             WHERE id = #{id}
+        <set>
+            <if test="name != null and name != '' ">
+                name = #{name},
+            </if>
+            <if test="password != null and password != '' ">
+                password = #{password},
+            </if>
+            update_time = #{updateTime}
+        </set>
+        WHERE id = #{id}
     </update>
 
     <select id="getUserByEmailAndPassword" resultType="com.xioay.pojo.User">
-        SELECT id, name, email, role FROM user WHERE email = #{email} AND password = #{password}
+        SELECT id, name, email, role
+        FROM user
+        WHERE email = #{email}
+          AND password = #{password}
     </select>
 
     <select id="getUserByEmail" resultType="com.xioay.pojo.User">
-        SELECT * FROM user WHERE email = #{email}
+        SELECT *
+        FROM user
+        WHERE email = #{email}
     </select>
 </mapper>

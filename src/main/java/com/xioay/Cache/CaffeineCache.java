@@ -3,7 +3,7 @@ package com.xioay.Cache;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.xioay.mapper.BookMapper;
-import com.xioay.pojo.Page;
+import com.xioay.pojo.BookPage;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -20,12 +20,12 @@ public class CaffeineCache {
     @Bean
     public Cache<String, Set<String>> caffeineCacheManager() {
         Cache<String, Set<String>> cache = Caffeine.newBuilder().build();
-        List<Page> ISBNAndAuthorList = bookMapper.getISBNAndAuthor();
+        List<BookPage> ISBNAndAuthorList = bookMapper.getISBNAndAuthor();
         Set<String> isbnSet = ISBNAndAuthorList.stream()
-                .map(Page::getIsbn)  // 提取ISBN
+                .map(BookPage::getIsbn)  // 提取ISBN
                 .collect(Collectors.toSet());
         Set<String> authorSet = ISBNAndAuthorList.stream()
-                .map(Page::getAuthor)  // 提取author
+                .map(BookPage::getAuthor)  // 提取author
                 .collect(Collectors.toSet());
         cache.put("ISBN", isbnSet);
         cache.put("author", authorSet);

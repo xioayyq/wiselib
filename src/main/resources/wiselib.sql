@@ -78,8 +78,8 @@ CREATE TABLE shopping_cart (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='购物车表';
 
 -- ====================== 6. 订单表 ======================
-DROP TABLE IF EXISTS orders;
-CREATE TABLE orders (
+DROP TABLE IF EXISTS order;
+CREATE TABLE order (
                         id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '订单id',
                         order_num VARCHAR(50) NOT NULL COMMENT '订单号',
                         user_id BIGINT NOT NULL COMMENT '用户id',

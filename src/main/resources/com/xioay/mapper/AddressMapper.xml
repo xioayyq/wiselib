@@ -47,14 +47,25 @@
         WHERE id = #{id}
     </update>
     <delete id="del">
-        DELETE FROM address
+        DELETE
+        FROM address
         WHERE id = #{id}
     </delete>
 
     <select id="list" resultType="com.xioay.pojo.Address">
-        SELECT * FROM address WHERE user_id = #{id}
+        SELECT *
+        FROM address
+        WHERE user_id = #{userId}
     </select>
     <select id="def" resultType="com.xioay.pojo.Address">
-        SELECT * FROM address WHERE user_id = #{id} AND is_default = 1
+        SELECT *
+        FROM address
+        WHERE user_id = #{userId}
+          AND is_default = 1
+    </select>
+    <select id="getById" resultType="com.xioay.pojo.Address">
+        SELECT *
+        FROM address
+        WHERE id = #{id}
     </select>
 </mapper>

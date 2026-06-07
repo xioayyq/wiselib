@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.xioay.mapper.OrderMapper">
+    <insert id="createOrder">
+        INSERT INTO orders (id,
+                            user_id,
+                            order_type,
+                            total_amount,
+                            status,
+                            address,
+                            consignee,
+                            phone,
+                            payment_method)
+        VALUES (#{id},
+                #{userId},
+                #{orderType},
+                #{totalAmount},
+                #{status},
+                #{address},
+                #{consignee},
+                #{phone},
+                #{paymentMethod})
+    </insert>
+    <insert id="addOrderDet">
+        INSERT INTO order_detail (
+        order_id,
+        book_id,
+        title,
+        price,
+        quantity
+        )
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.orderId},
+            #{item.bookId},
+            #{item.title},
+            #{item.price},
+            #{item.quantity}
+            )
+        </foreach>
+    </insert>
+    <update id="setOrderStatus">
+        UPDATE orders
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+    <select id="countAmount" resultType="java.lang.Integer">
+        SELECT SUM(price * quantity)
+        FROM shopping_cart
+                 LEFT JOIN book on book.id = shopping_cart.book_id
+        WHERE user_id = #{id}
+    </select>
+    <select id="query" resultType="com.xioay.pojo.OrderPage">
+        SELECT *
+        FROM orders
+        <if test="status != null and status != 0">
+        WHERE status = #{status}
+        </if>
+        ORDER BY create_time DESC
+        <if test="pageSize != 1">
+            LIMIT #{offset}, #{pageSize}
+        </if>
+    </select>
+    <select id="queryDet" resultType="com.xioay.pojo.OrderDetail">
+        SELECT *
+        FROM order_detail
+        WHERE order_id = #{id}
+    </select>
+</mapper>

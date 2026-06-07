@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class Page {
+public class BookPage {
     private Integer offset;
     private String title; //书名
     private String author; //作者

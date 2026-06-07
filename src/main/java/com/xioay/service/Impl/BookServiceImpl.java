@@ -24,13 +24,13 @@ public class BookServiceImpl implements BookService {
     private final ShoppingCartMapper shoppingCartMapper;
 
     @Override
-    public Result query(Page page) {
+    public Result query(BookPage page) {
         //caffeineCache存储了数据库中全部书籍的ISBN和作者,当Keyword不为空时,对照keyword,实现精准匹配
         Set<String> ISBNset = caffeineCache.getIfPresent("ISBN");
         Set<String> authorset = caffeineCache.getIfPresent("author");
         //拼接redis中存储的key值
         StringJoiner sj = new StringJoiner(",");
-        sj.add("cache:Book:page=" + page.getPage());
+        sj.add("cache:Book:List:page=" + page.getPage());
         sj.add("pageSize=" + page.getPageSize());
         sj.add("sort=" + page.getSort());
         String bookPage = sj.toString();
@@ -56,7 +56,7 @@ public class BookServiceImpl implements BookService {
             redisTemplate.delete(bookPage);
             redisTemplate.opsForValue().set(bookPage, JsonUtil.ObjToStr(list), 1, TimeUnit.HOURS);
         }
-        return Result.success("获取书籍列表成功", new PageResult(list.size(), list));
+        return Result.success("获取书籍列表成功", new PageResult<>(list.size(), list));
     }
 
     @Override
@@ -76,6 +76,10 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public Result cart(ShoppingCart shoppingCart) {
+        int suf = shoppingCartMapper.stockSuf(shoppingCart);
+        if (suf==0){
+            return Result.error("库存不足");
+        }
         shoppingCart.setUserId(TLUtil.getId());
         shoppingCartMapper.addCart(shoppingCart);
         return Result.success("添加成功");
@@ -95,7 +99,9 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public Result cartDel(Long id) {
-        shoppingCartMapper.del(id);
+        ShoppingCart shoppingCart = new ShoppingCart();
+        shoppingCart.setId(id);
+        shoppingCartMapper.del(shoppingCart);
         return Result.success("移除购物车中商品成功");
     }
 

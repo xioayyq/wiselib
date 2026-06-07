@@ -13,5 +13,7 @@ public interface ShoppingCartMapper {
 
     void edit(ShoppingCart shoppingCart);
 
-    void del(Long id);
+    void del(ShoppingCart shoppingCart);
+
+    int stockSuf(ShoppingCart shoppingCart);
 }

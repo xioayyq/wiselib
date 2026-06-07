@@ -1,6 +1,6 @@
 package com.xioay.controller;
 
-import com.xioay.pojo.Page;
+import com.xioay.pojo.BookPage;
 import com.xioay.pojo.Result;
 import com.xioay.pojo.ShoppingCart;
 import com.xioay.service.BookService;
@@ -14,8 +14,8 @@ public class BookController {
     private final BookService bookService;
 
     @GetMapping("/query")
-    public Result query(Page page) {
-        return bookService.query(page);
+    public Result query(BookPage bookPage) {
+        return bookService.query(bookPage);
     }
 
     @GetMapping("/categories")
