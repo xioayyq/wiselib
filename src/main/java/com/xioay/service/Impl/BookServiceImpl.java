@@ -33,6 +33,7 @@ public class BookServiceImpl implements BookService {
         sj.add("cache:Book:List:page=" + page.getPage());
         sj.add("pageSize=" + page.getPageSize());
         sj.add("sort=" + page.getSort());
+        sj.add("categoryId="+page.getCategoryId());
         String bookPage = sj.toString();
         if (page.getKeyword() != null) {
             if (Objects.requireNonNull(ISBNset).contains(page.getKeyword())) {
@@ -45,7 +46,7 @@ public class BookServiceImpl implements BookService {
             if (BookList != null && !BookList.isEmpty()) {
                 List<Book> list = JsonUtil.StrTOObj(BookList, new TypeReference<>() {
                 });
-                return Result.success("Redis中获取书籍列表成功", new PageResult(list.size(), list));
+                return Result.success("Redis中获取书籍列表成功", new PageResult<>(list.size(), list));
             }
         }
 

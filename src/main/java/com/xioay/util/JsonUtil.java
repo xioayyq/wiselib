@@ -1,8 +1,11 @@
 package com.xioay.util;
 
+import com.xioay.pojo.Address;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
+
+import java.util.StringJoiner;
 
 public class JsonUtil {
     private static final ObjectMapper objectMapper = new ObjectMapper();
@@ -25,5 +28,13 @@ public class JsonUtil {
             throw new RuntimeException(e);
         }
     }
-
+    //拼接地址
+    public static String AddressToStr(Address address){
+        StringJoiner addressStr = new StringJoiner("-");
+        addressStr.add(address.getProvince());
+        addressStr.add(address.getCity());
+        addressStr.add(address.getDistrict());
+        addressStr.add(address.getDetail());
+        return addressStr.toString();
+    }
 }

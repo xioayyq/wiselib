@@ -3,6 +3,8 @@ package com.xioay.pojo;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import tools.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.databind.ser.std.ToStringSerializer;
 
 import java.time.LocalDateTime;
 
@@ -10,8 +12,8 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Order {
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long id; //订单号
-    private String orderNum; //订单号
     private Long userId; //用户id
     private Integer orderType; //订单类型
     private Integer totalAmount; //总金额

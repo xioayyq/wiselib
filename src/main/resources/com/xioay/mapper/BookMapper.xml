@@ -53,4 +53,7 @@
         SELECT isbn, author
         FROM book
     </select>
+    <select id="getById" resultType="com.xioay.pojo.Book">
+        SELECT * FROM book WHERE id = #{bookId}
+    </select>
 </mapper>

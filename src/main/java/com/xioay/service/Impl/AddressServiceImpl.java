@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.StringJoiner;
 
 @Service
 @RequiredArgsConstructor
@@ -28,6 +29,7 @@ public class AddressServiceImpl implements AddressService {
 
     @Override
     public Result create(Address address) {
+        address.setUserId(TLUtil.getId());
         addressMapper.create(address);
         return Result.success("新增地址成功");
     }

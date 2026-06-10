@@ -17,4 +17,6 @@ public interface BookMapper {
      List<BookPage> getISBNAndAuthor();
 
      int reStock(ShoppingCart s);
+
+     Book getById(Long bookId);
 }

@@ -26,7 +26,7 @@ public class OrderController {
         return orderService.query(orderPage);
     }
     @PutMapping("/cancel")
-    public Result cancel(Order order){
+    public Result cancel(@RequestBody Order order){
         return orderService.cancel(order);
     }
 }

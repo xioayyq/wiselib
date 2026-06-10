@@ -56,8 +56,9 @@
     <select id="query" resultType="com.xioay.pojo.OrderPage">
         SELECT *
         FROM orders
+        WHERE user_id = #{user_id}
         <if test="status != null and status != 0">
-        WHERE status = #{status}
+        AND status = #{status}
         </if>
         ORDER BY create_time DESC
         <if test="pageSize != 1">

@@ -6,6 +6,7 @@ import com.xioay.mapper.OrderMapper;
 import com.xioay.mapper.ShoppingCartMapper;
 import com.xioay.pojo.*;
 import com.xioay.service.OrderService;
+import com.xioay.util.JsonUtil;
 import com.xioay.util.Snowflake;
 import com.xioay.util.TLUtil;
 import lombok.RequiredArgsConstructor;
@@ -50,16 +51,9 @@ public class OrderServiceImpl implements OrderService {
         Address address = addressMapper.getById(order.getAddressId());
         BeanUtils.copyProperties(address, order);
         order.setId(orderId);
-        order.setOrderNum(orderId.toString());
         order.setTotalAmount(orderMapper.countAmount(TLUtil.getId()));
         order.setStatus(1);
-        //拼接地址
-        StringJoiner addressStr = new StringJoiner("-");
-        addressStr.add(address.getProvince());
-        addressStr.add(address.getCity());
-        addressStr.add(address.getDistrict());
-        addressStr.add(address.getDetail());
-        order.setAddress(addressStr.toString());
+        order.setAddress(JsonUtil.AddressToStr(address));
         orderMapper.createOrder(order);
         //添加订单详情
         List<OrderDetail> orderDetList = new ArrayList<>();
@@ -82,7 +76,6 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public Result pay(Order order) {
-        order.setId(Long.parseLong(order.getOrderNum()));
         order.setStatus(2);
         orderMapper.setOrderStatus(order);
         return Result.success("订单支付成功");
@@ -90,10 +83,10 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public Result query(OrderPage orderPage) {
+        orderPage.setUser_id(TLUtil.getId());
         orderPage.setOffset((orderPage.getPage() - 1) * orderPage.getPageSize());
         List<OrderPage> list = orderMapper.query(orderPage);
         for (OrderPage o :list){
-            o.setOrderNum(o.getId().toString());
             o.setItems(orderMapper.queryDet(o));
         }
         return Result.success("订单列表查询成功",new PageResult<>(list.size(),list));
@@ -101,7 +94,6 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public Result cancel(Order order) {
-        order.setId(Long.parseLong(order.getOrderNum()));
         order.setStatus(4);
         orderMapper.setOrderStatus(order);
         return Result.success("订单取消成功");

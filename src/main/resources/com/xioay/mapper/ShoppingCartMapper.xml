@@ -30,6 +30,6 @@
         WHERE user_id = #{id}
     </select>
     <select id="stockSuf" resultType="java.lang.Integer">
-        SELECT COUNT(*) FROM book WHERE id = #{id} AND stock >= #{quantity}
+        SELECT COUNT(*) FROM book WHERE id = #{bookId} AND stock >= #{quantity}
     </select>
 </mapper>
