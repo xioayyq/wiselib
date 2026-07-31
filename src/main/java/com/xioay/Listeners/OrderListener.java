@@ -60,7 +60,7 @@ public class OrderListener {
             key = {"seckill"}
     ))
     public void Seckill(SeckillBook seckillBook) {
-        Address address = addressMapper.def(seckillBook.getId());
+        Address address = addressMapper.def(seckillBook.getUserId());
         Long orderId = Snowflake.nextId();
         Order order = new Order();
         Book book = bookMapper.getById(seckillBook.getBookId());

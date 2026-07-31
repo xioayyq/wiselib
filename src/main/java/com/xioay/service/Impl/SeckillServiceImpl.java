@@ -99,14 +99,14 @@ public class SeckillServiceImpl implements SeckillService {
         }
 
         //新增一人一单实现,查订单表和订单明细表实现
-        RLock uLock = redissonClient.getLock("lock:seckill:userid:" + TLUtil.getId());
+        RLock uLock = redissonClient.getLock("lock:seckill:userid:" + TLUtil.getId()+":bookId:" + seckillBook.getId());
         try {
             boolean isULock = uLock.tryLock();
             if (!isULock) return Result.error("下单失败一个用户只能下一单");
             int orderNum = orderMapper.getSeckill(TLUtil.getId(), seckillBook.getId());
             if (orderNum > 0) return Result.error("下单失败一个用户只能下一单");
 
-            //扣减库存
+            //扣减库存,TODO暂未实现数据库库存的扣减,可以在B端添加秒杀商品时同时向RabbitMQ中添加延迟消息,redis数据时间应比秒杀商品的限时时间稍大,这样只需一条请求即可同步库存
             RLock sLock = redissonClient.getLock("lock:seckill:stock"+seckillBook.getId());
             try {
                 boolean isSLock = sLock.tryLock(3, TimeUnit.SECONDS);
