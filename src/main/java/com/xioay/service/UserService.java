@@ -12,9 +12,13 @@ public interface UserService {
 
     Result sendCode(RegisterTable register) throws MessagingException, UnsupportedEncodingException;
 
-    Result verifyCode(RegisterTable register);
+    Result register(RegisterTable register);
 
-    Result registerOrEdit(RegisterTable register);
+    Result sendResetCode(RegisterTable register) throws MessagingException, UnsupportedEncodingException;
+
+    Result verifyResetCode(RegisterTable register);
+
+    Result resetPassword(RegisterTable register);
 
     Result profile();
 }

@@ -14,4 +14,5 @@ public class RegisterTable {
     private String password; //首密码
     private String confirmPassword; //次密码
     private Integer role; //权限
+    private String resetToken; //一次性密码重置凭证
 }

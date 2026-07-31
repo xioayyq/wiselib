@@ -1,7 +1,13 @@
 spring:
   application:
     name: WiseLib
-#  配置mysql数据库
+  rabbitmq:
+    host: 192.168.150.101
+    port: 5672
+    virtual-host: /WiseLib
+    username: xioay
+    password: 123321
+  #  配置mysql数据库
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/WiseLib

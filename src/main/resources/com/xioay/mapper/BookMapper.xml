@@ -7,7 +7,25 @@
         UPDATE book
         SET stock = stock - #{quantity}
         WHERE id = #{bookId}
-          AND stock > 0;
+          AND stock > #{quantity};
+    </update>
+    <update id="updateBook">
+        UPDATE book
+        SET title          = #{title},
+            author         = #{author},
+            price          = #{price},
+            original_price = #{originalPrice},
+            category_id    = #{categoryId},
+            publisher      = #{publisher},
+            publish_year   = #{publishYear},
+            pages          = #{pages},
+            isbn           = #{isbn},
+            rating         = #{rating},
+            description    = #{description},
+            stock          = #{stock},
+            book_condition = #{bookCondition},
+            image          = #{image}
+        WHERE id = #{id}
     </update>
 
 

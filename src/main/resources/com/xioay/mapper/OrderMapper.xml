@@ -70,4 +70,12 @@
         FROM order_detail
         WHERE order_id = #{id}
     </select>
+    <select id="getSeckill" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM orders
+                 LEFT JOIN order_detail ON orders.id = order_detail.order_id
+        WHERE order_type = 2
+          AND user_id = #{userId}
+          AND book_id = #{bookId}
+    </select>
 </mapper>

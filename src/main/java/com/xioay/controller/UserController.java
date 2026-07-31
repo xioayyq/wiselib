@@ -27,14 +27,25 @@ public class UserController {
         return userService.sendCode(register);
     }
 
-    @PostMapping("/verify-code")
-    public Result verifyCode(@RequestBody RegisterTable register) {
-        return userService.verifyCode(register);
+    @PostMapping("/register")
+    public Result register(@RequestBody RegisterTable register) {
+        return userService.register(register);
     }
 
-    @PostMapping("/register")
-    public Result registerOrEdit(@RequestBody RegisterTable register) {
-        return userService.registerOrEdit(register);
+    @PostMapping("/reset/send-code")
+    public Result sendResetCode(@RequestBody RegisterTable register)
+            throws MessagingException, UnsupportedEncodingException {
+        return userService.sendResetCode(register);
+    }
+
+    @PostMapping("/reset/verify")
+    public Result verifyResetCode(@RequestBody RegisterTable register) {
+        return userService.verifyResetCode(register);
+    }
+
+    @PostMapping("/reset/password")
+    public Result resetPassword(@RequestBody RegisterTable register) {
+        return userService.resetPassword(register);
     }
 
     @GetMapping("/profile")

@@ -20,4 +20,6 @@ public interface OrderMapper {
     List<OrderPage> query(OrderPage orderPage);
 
     List<OrderDetail> queryDet(OrderPage orderPage);
+
+    Integer getSeckill(Long userId, Long bookId);
 }

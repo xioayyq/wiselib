@@ -19,4 +19,6 @@ public interface BookMapper {
      int reStock(ShoppingCart s);
 
      Book getById(Long bookId);
+
+     void updateBook(Book book);
 }

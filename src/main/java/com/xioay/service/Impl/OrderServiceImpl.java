@@ -10,16 +10,13 @@ import com.xioay.util.JsonUtil;
 import com.xioay.util.Snowflake;
 import com.xioay.util.TLUtil;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.BeanUtils;
-import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.amqp.AmqpException;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.interceptor.TransactionAspectSupport;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
-import java.util.StringJoiner;
 
 @Service
 @RequiredArgsConstructor
@@ -27,8 +24,8 @@ public class OrderServiceImpl implements OrderService {
     private final ShoppingCartMapper shoppingCartMapper;
     private final BookMapper bookMapper;
     private final OrderMapper orderMapper;
+    private final RabbitTemplate rabbitTemplate;
     private final AddressMapper addressMapper;
-    private final StringRedisTemplate stringRedisTemplate;
 
     @Override
     @Transactional
@@ -37,7 +34,6 @@ public class OrderServiceImpl implements OrderService {
         if (cartList.isEmpty()) {
             return Result.error("购物车为空");
         }
-        Long orderId = Snowflake.nextId();
         //扣减库存
         for (ShoppingCart c : cartList) {
             int rows = bookMapper.reStock(c);
@@ -47,29 +43,22 @@ public class OrderServiceImpl implements OrderService {
                 return Result.error("商品库存不足，下单失败");
             }
         }
+        Long orderId = Snowflake.nextId();
         //创建订单
         Address address = addressMapper.getById(order.getAddressId());
-        BeanUtils.copyProperties(address, order);
         order.setId(orderId);
-        order.setTotalAmount(orderMapper.countAmount(TLUtil.getId()));
+        order.setUserId(address.getUserId());
         order.setStatus(1);
+        order.setTotalAmount(orderMapper.countAmount(TLUtil.getId()));
         order.setAddress(JsonUtil.AddressToStr(address));
+        order.setConsignee(address.getConsignee());
+        order.setPhone(address.getPhone());
         orderMapper.createOrder(order);
-        //添加订单详情
-        List<OrderDetail> orderDetList = new ArrayList<>();
-        for (ShoppingCart cart : cartList) {
-            OrderDetail detail = new OrderDetail();
-            BeanUtils.copyProperties(cart, detail);
-            detail.setOrderId(orderId);
-            orderDetList.add(detail);
-        }
-        orderMapper.addOrderDet(orderDetList);
-        //清空购物车
-        shoppingCartMapper.del(cartList.getFirst());
-        // 下单完成后，删除 Redis 图书缓存
-        Set<String> keys = stringRedisTemplate.keys("cache:Book:List:*");
-        if (keys != null && !keys.isEmpty()) {
-            stringRedisTemplate.delete(keys);
+//        使用RabbitMQ异步处理添加订单详细页,清空购物车,清除缓存
+        try {
+            rabbitTemplate.convertAndSend("Order.direct", "regular", order);
+        } catch (AmqpException e) {
+            e.printStackTrace();
         }
         return Result.success("订单生成成功", order);
     }
@@ -86,16 +75,17 @@ public class OrderServiceImpl implements OrderService {
         orderPage.setUser_id(TLUtil.getId());
         orderPage.setOffset((orderPage.getPage() - 1) * orderPage.getPageSize());
         List<OrderPage> list = orderMapper.query(orderPage);
-        for (OrderPage o :list){
+        for (OrderPage o : list) {
             o.setItems(orderMapper.queryDet(o));
         }
-        return Result.success("订单列表查询成功",new PageResult<>(list.size(),list));
+        return Result.success("订单列表查询成功", new PageResult<>(list.size(), list));
     }
 
     @Override
+    @Transactional
     public Result cancel(Order order) {
-        order.setStatus(4);
-        orderMapper.setOrderStatus(order);
+//      使用RabbitMQ设置订单状态并将订单详细页书籍库存异步归还
+        rabbitTemplate.convertAndSend("Book.direct", "stock", order);
         return Result.success("订单取消成功");
     }
 }
