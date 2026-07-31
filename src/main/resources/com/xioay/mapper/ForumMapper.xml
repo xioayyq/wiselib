@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.xioay.mapper.ForumMapper">
+    <sql id="postFields">
+        p.id,
+        p.user_id,
+        p.title,
+        p.category,
+        p.content,
+        p.views,
+        p.create_time,
+        p.update_time,
+        u.name AS author,
+        u.avatar,
+        (SELECT COUNT(*) FROM forum_reply r WHERE r.post_id = p.id) AS replies
+    </sql>
+
+    <select id="list" resultType="com.xioay.pojo.ForumPost">
+        SELECT <include refid="postFields"/>
+        FROM forum_post p
+        JOIN user u ON u.id = p.user_id
+        <where>
+            <if test="category != null and category != ''">
+                p.category = #{category}
+            </if>
+        </where>
+        ORDER BY p.create_time DESC, p.id DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="count" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM forum_post p
+        <where>
+            <if test="category != null and category != ''">
+                p.category = #{category}
+            </if>
+        </where>
+    </select>
+
+    <select id="getById" resultType="com.xioay.pojo.ForumPost">
+        SELECT <include refid="postFields"/>
+        FROM forum_post p
+        JOIN user u ON u.id = p.user_id
+        WHERE p.id = #{id}
+    </select>
+
+    <insert id="createPost">
+        INSERT INTO forum_post (id, user_id, title, category, content)
+        VALUES (#{id}, #{userId}, #{title}, #{category}, #{content})
+    </insert>
+
+    <update id="incrementViews">
+        UPDATE forum_post SET views = views + 1 WHERE id = #{id}
+    </update>
+
+    <select id="listReplies" resultType="com.xioay.pojo.ForumReply">
+        SELECT r.id,
+               r.post_id,
+               r.user_id,
+               r.content,
+               r.create_time,
+               u.name AS author,
+               u.avatar
+        FROM forum_reply r
+        JOIN user u ON u.id = r.user_id
+        WHERE r.post_id = #{postId}
+        ORDER BY r.create_time ASC, r.id ASC
+    </select>
+
+    <insert id="createReply">
+        INSERT INTO forum_reply (id, post_id, user_id, content)
+        VALUES (#{id}, #{postId}, #{userId}, #{content})
+    </insert>
+</mapper>

@@ -119,3 +119,28 @@ CREATE TABLE seckill_book (
                               create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
                               update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='秒杀图书表';
+
+-- ====================== 9. 论坛帖子表 ======================
+CREATE TABLE forum_post (
+                          id BIGINT PRIMARY KEY COMMENT '帖子ID',
+                          user_id BIGINT NOT NULL COMMENT '发帖用户ID',
+                          title VARCHAR(100) NOT NULL COMMENT '标题',
+                          category VARCHAR(20) NOT NULL COMMENT '分类：书评/讨论/求助/公告',
+                          content TEXT NOT NULL COMMENT '正文',
+                          views INT NOT NULL DEFAULT 0 COMMENT '浏览量',
+                          create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+                          update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+                          INDEX idx_forum_post_category_time (category, create_time),
+                          INDEX idx_forum_post_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='论坛帖子表';
+
+-- ====================== 10. 论坛回复表 ======================
+CREATE TABLE forum_reply (
+                           id BIGINT PRIMARY KEY COMMENT '回复ID',
+                           post_id BIGINT NOT NULL COMMENT '帖子ID',
+                           user_id BIGINT NOT NULL COMMENT '回复用户ID',
+                           content TEXT NOT NULL COMMENT '回复内容',
+                           create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+                           INDEX idx_forum_reply_post_time (post_id, create_time),
+                           INDEX idx_forum_reply_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='论坛回复表';
