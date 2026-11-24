@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.xioay.mapper.ChatMessageMapper">
+    <delete id="deleteHistoryOnLogin">
+        DELETE FROM ai_chat_message
+        WHERE user_id = #{userId}
+          OR created_at &lt; CURRENT_TIMESTAMP(6) - INTERVAL 7 DAY
+    </delete>
+</mapper>

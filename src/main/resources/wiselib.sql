@@ -14,6 +14,9 @@ CREATE TABLE user
     update_time datetime default CURRENT_TIMESTAMP null on update CURRENT_TIMESTAMP comment '更新时间',
     role        tinyint  default 0                 not null comment '0=普通用户 1=管理员',
     avatar      varchar(255)                       null comment '用户头像访问路径',
+    school      varchar(100)                       null comment '学校',
+    major       varchar(100)                       null comment '专业',
+    grade       smallint unsigned                  null comment '入学年份，例如2024表示2024级',
     constraint email unique (email)
 ) comment '用户表' charset = utf8mb4;
 create index idx_email on user (email);

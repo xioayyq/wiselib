@@ -1,5 +1,6 @@
 package com.xioay.service.Impl;
 
+import com.xioay.mapper.ChatMessageMapper;
 import com.xioay.mapper.UserMapper;
 import com.xioay.pojo.RegisterTable;
 import com.xioay.pojo.Result;
@@ -10,6 +11,8 @@ import com.xioay.util.JwtUtil;
 import com.xioay.util.TLUtil;
 import jakarta.mail.MessagingException;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataAccessException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -25,11 +28,13 @@ import java.util.regex.Pattern;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class UserServiceImpl implements UserService {
     //    构造器注入
     private final UserMapper userMapper;
     private final StringRedisTemplate redisTemplate;
     private final MailSendService mailSendService;
+    private final ChatMessageMapper chatMessageMapper;
 
     //对邮箱格式进行判断
     private static boolean isValidEmail(String email) {
@@ -81,6 +86,12 @@ public class UserServiceImpl implements UserService {
         String token = JwtUtil.createJWT(sqluser);
         String key = "auth:JWT:" + sqluser.getId();
         redisTemplate.opsForValue().set(key, token, 7, TimeUnit.HOURS);
+        // 登录成功后清理当前用户的聊天记录和所有超期记录
+        try {
+            chatMessageMapper.deleteHistoryOnLogin(sqluser.getId());
+        } catch (DataAccessException e) {
+            log.warn("清理登录用户 {} 的聊天记录失败", sqluser.getId(), e);
+        }
         return Result.success("登录成功", token);
     }
 
